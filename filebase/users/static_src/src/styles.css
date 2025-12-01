@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@source "../../../**/*.{html,py,js}";
+
+@layer components {
+    .button-navmenu {
+        @apply rounded-lg bg-transparent hover:bg-gray-400/30 active:bg-gray-600/60 p-2 cursor-pointer
+    }
+}

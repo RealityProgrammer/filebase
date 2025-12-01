@@ -1,0 +1,15 @@
+﻿<div class="p-6 bg-white shadow-md rounded-xl flex flex-col gap-2 {{ extra_css }}">
+    {% slot "header" required %}
+        <header>
+            <h1>Card Header</h1>
+        </header>
+    {% endslot %}
+
+    {% slot "body" required %}
+        <main>
+            <p>Card Body</p>
+        </main>
+    {% endslot %}
+
+    {% slot "footer" %}{% endslot %}
+</div>
