@@ -71,7 +71,7 @@ def logout_view(request):
     logout(request)
     return redirect('root')
 
-def files_api(request):
+def files_api(request, id = None):
     match request.method:
         case 'GET':
             startDate = datetime.datetime.fromisoformat(request.GET.get('startDate'))
@@ -99,7 +99,7 @@ def files_api(request):
                     json.dumps({'message': 'Upload success'}),
                     content_type='application/json',
                     charset='utf-8',
-                    status=200
+                    status=201
                 )
             except Exception as e:
                 return HttpResponse(
@@ -110,7 +110,16 @@ def files_api(request):
                 )
 
         case 'DELETE':
-            print("TODO")
+            if id is None:
+                return JsonResponse({ 'message': 'Missing ID.' }, safe=False, status=400)
+
+            try:
+                uploaded_file = UserUploadedFile.objects.filter(owner_id=request.user.id).get(id=id)
+                uploaded_file.delete()
+
+                return HttpResponse(status=204)
+            except UserUploadedFile.DoesNotExist:
+                return HttpResponse(status=404)
 
         case _:
             return HttpResponse(status=405)

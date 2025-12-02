@@ -10,4 +10,5 @@ urlpatterns = [
 
     # Apis
     path('api/files', views.files_api, name='api.files'),
+    path('api/files/<int:id>', views.files_api, name='api.files'),
 ]
